@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ff758c, #ff7eb3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Comic Sans MS', cursive, sans-serif;
+  overflow: hidden;
+}
+
+.card {
+  background: white;
+  padding: 40px;
+  border-radius: 30px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.3);
+  text-align: center;
+  max-width: 420px;
+  z-index: 2;
+}
+
+h1 {
+  color: #ff4d6d;
+}
+
+p {
+  font-size: 18px;
+  color: #444;
+}
+
+button {
+  font-size: 18px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  margin: 8px;
+}
+
+.yes {
+  background: #ff4d6d;
+  color: white;
+}
+
+.no {
+  background: #e0e0e0;
+}
+
+.stitch {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 20px auto;
+  animation: bounce 2s infinite;
+}
+
+.head {
+  background: #5dade2;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  position: relative;
+}
+
+.eye {
+  background: white;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  position: absolute;
+  top: 45px;
+}
+
+.eye::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  background: black;
+  border-radius: 50%;
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  animation: blink 4s infinite;
+}
+
+.eye.left { left: 32px; }
+.eye.right { right: 32px; }
+
+.mouth {
+  width: 50px;
+  height: 25px;
+  border-bottom: 4px solid #333;
+  border-radius: 0 0 50px 50px;
+  position: absolute;
+  bottom: 32px;
+  left: 45px;
+}
+
+.ear {
+  width: 50px;
+  height: 70px;
+  background: #5dade2;
+  position: absolute;
+  top: 25px;
+  border-radius: 50%;
+}
+
+.ear.left {
+  left: -38px;
+  transform: rotate(-25deg);
+}
+
+.ear.right {
+  right: -38px;
+  transform: rotate(25deg);
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes blink {
+  0%, 95%, 100% { transform: scaleY(1); }
+  97% { transform: scaleY(0.1); }
+}
+
+.heart {
+  position: absolute;
+  font-size: 22px;
+  animation: float 4s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh) scale(0.6);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) scale(1.4);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<audio id="music" loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_2f6c1b6c3f.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+  <div class="stitch">
+    <div class="ear left"></div>
+    <div class="ear right"></div>
+    <div class="head">
+      <div class="eye left"></div>
+      <div class="eye right"></div>
+      <div class="mouth"></div>
+    </div>
+  </div>
+
+  <h1>Will You Be My Valentine, <span id="name"></span>?</h1>
+  <p id="message"></p>
+
+  <button class="yes" onclick="yesClick()">Yes!</button>
+  <button class="no" onclick="moveNo()">No</button>
+</div>
+
+<script>
+const girlfriendName = "Melanie Gonzales Soto";
+const customMessage = "You are my favorite person and my forever 💕";
+
+document.getElementById("name").textContent = girlfriendName;
+document.getElementById("message").textContent = customMessage;
+
+function yesClick() {
+  document.getElementById("music").play();
+  startHearts();
+
+  if (navigator.vibrate) {
+    navigator.vibrate([200, 100, 200]);
+  }
+
+  document.body.innerHTML += `
+    <div style="
+      position:fixed;
+      inset:0;
+      background:linear-gradient(135deg,#ff4d6d,#ff758c);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      color:white;
+      text-align:center;
+      font-family:'Comic Sans MS',cursive;
+      z-index:10;
+    ">
+      <h1>She said YES!!! 💖</h1>
+      <p style="font-size:22px;">
+        Best Valentine’s Day ever ❤️
+      </p>
+    </div>
+  `;
+}
+
+function moveNo() {
+  const btn = document.querySelector('.no');
+  const x = Math.random() * 300 - 150;
+  const y = Math.random() * 300 - 150;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function startHearts() {
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.textContent = Math.random() > 0.5 ? "❤️" : "✨";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = 3 + Math.random() * 2 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+  }, 250);
+}
+</script>
+
+</body>
+</html>
+
